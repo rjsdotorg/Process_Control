@@ -84,7 +84,7 @@ WHITELIST = [
     "brave.exe", "SynTPHelper.exe", "ibtsiva.exe", "ibmpmsvc.exe", "SynTPEnhService.exe", "PowerMgr.exe", "GitHubDesktop.exe", "MBAMService.exe", "SynTPEnh.exe", "SynLenovoHelper.exe",
     "SynTPLpr.exe", "Taskmgr.exe", "igfxHK.exe", "igfxTray.exe", "RAVCpl64.exe", "LSB.exe", "CCleaner_service.exe", "MoUsoCoreWorker.exe", "Eraser.exe", "Malwarebytes.exe",
     "notepad++.exe", "backgroundTaskHost.exe", "git.exe", "GitHubDesktop.exe",
-    "git-remote-https.exe", "git-credential-desktop.exe", "git-credential-manager.exe", "sh.exe",
+    "git-remote-https.exe", "git-credential-desktop.exe", "git-credential-manager.exe", "sh.exe", "AppHostRegistrationVerifier.exe", "LSBUpdater.exe", "git-lfs.exe", "Update.exe",
 ]
 
 
