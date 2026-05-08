@@ -4,7 +4,7 @@ import datetime
 import json
 import os
 import logging
-from Process_OS.windows_process import main_windows, writing_log
+from Process_OS.windows_process import main_windows, write_log
 from Process_OS.linux_process import main_linux
 from Process_OS.unix_process import main_unix
 
@@ -13,9 +13,9 @@ def set_timer(init, endt, student_info=None):
     os_type = platform.system().lower()
 
     if student_info:
-        configurar_log(student_info)  # 👈 Esto va aquí
+        configure_log(student_info)
 
-    procesos_bloqueados = []
+    blocked_processes = []
 
     now = datetime.datetime.now()
     start_time = datetime.datetime.combine(now.date(), init)
@@ -23,53 +23,53 @@ def set_timer(init, endt, student_info=None):
     if end_time <= start_time:
         end_time += datetime.timedelta(days=1)
 
-    writing_log("\n****************************** Start Report *******************************\n", "info")
-    print(f"🟢 Esperando hasta {start_time.time()} para iniciar el monitoreo...")
+    write_log("\n****************************** Start Report *******************************\n", "info")
+    print(f"Waiting until {start_time.time()} to start monitoring...")
 
     while datetime.datetime.now() < start_time:
         time.sleep(1)
 
-    print(f"🚨 Monitoreo activo hasta las {end_time.time()}...\n")
+    print(f"Monitoring active until {end_time.time()}...\n")
 
     while datetime.datetime.now() < end_time:
         if os_type == "windows":
-            procesos_bloqueados += main_windows()
+            blocked_processes += main_windows()
         elif os_type == "linux":
-            procesos_bloqueados += main_linux()
+            blocked_processes += main_linux()
         elif os_type == "darwin":
-            procesos_bloqueados += main_unix()
+            blocked_processes += main_unix()
         time.sleep(1)
 
-    print("✅ Monitoreo finalizado.")
+    print("Monitoring finished.")
 
     if student_info:
-        guardar_reporte_json(student_info, init, endt, procesos_bloqueados)
+        save_report_json(student_info, init, endt, blocked_processes)
 
-    writing_log("\n****************************** End Report *******************************\n", "info")
+    write_log("\n****************************** End Report *******************************\n", "info")
 
 
-def guardar_reporte_json(info, inicio, fin, procesos):
-    nombre_archivo = f"{info['cedula']}_{info['nombre'].replace(' ', '_')}.json"
+def save_report_json(info, start, end, blocked_processes):
+    filename = f"{info['student_id']}_{info['name'].replace(' ', '_')}.json"
 
     data = {
-        "nombre": info["nombre"],
-        "cedula": info["cedula"],
-        "correo": info.get("correo", ""),
-        "fecha": str(datetime.date.today()),
-        "hora_inicio": str(inicio),
-        "hora_fin": str(fin),
-        "procesos_bloqueados": procesos
+        "name": info["name"],
+        "student_id": info["student_id"],
+        "email": info.get("email", ""),
+        "date": str(datetime.date.today()),
+        "start_time": str(start),
+        "end_time": str(end),
+        "blocked_processes": blocked_processes
     }
 
-    with open(nombre_archivo, "w", encoding="utf-8") as f:
+    with open(filename, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
 
-    print(f"📄 Reporte guardado como {nombre_archivo}")
+    print(f"Report saved as {filename}")
 
-def configurar_log(student_info):
-    log_file = f"{student_info['cedula']}_{student_info['nombre'].replace(' ', '_')}.log"
+def configure_log(student_info):
+    log_file = f"{student_info['student_id']}_{student_info['name'].replace(' ', '_')}.log"
 
-    # Reset logging handlers si ya había uno
+    # Reset logging handlers if one already exists.
     for handler in logging.root.handlers[:]:
         logging.root.removeHandler(handler)
 
@@ -85,12 +85,12 @@ def main():
     init = datetime.datetime.strptime(input("Start Time (HH:MM): "), "%H:%M").time()
     endt = datetime.datetime.strptime(input("End Time (HH:MM): "), "%H:%M").time()
 
-    writing_log("\n****************************** Report *******************************\n", "info")
+    write_log("\n****************************** Report *******************************\n", "info")
 
-    # Para pruebas sin GUI (sin datos del estudiante)
+    # For testing without GUI (no student data).
     set_timer(init, endt)
 
-    writing_log("\n****************************** End Report *******************************\n", "info")
+    write_log("\n****************************** End Report *******************************\n", "info")
 
 
 if __name__ == "__main__":

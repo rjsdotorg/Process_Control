@@ -2,41 +2,41 @@ import platform
 import subprocess
 import datetime
 
-def mostrar_procesos_windows():
+def show_windows_processes():
     try:
-        salida = subprocess.check_output("tasklist", shell=True).decode("utf-8", errors="ignore")
-        lineas = salida.strip().split('\n')
-        print("📋 Procesos en ejecución (Windows):\n")
-        for linea in lineas[3:]:  # saltamos los encabezados
-            partes = linea.split()
-            if len(partes) >= 2:
-                nombre = partes[0]
-                pid = partes[1]
-                print(f"→ {nombre} (PID: {pid})")
+        output = subprocess.check_output("tasklist", shell=True).decode("utf-8", errors="ignore")
+        lines = output.strip().split('\n')
+        print("Running processes (Windows):\n")
+        for line in lines[3:]:  # skip headers
+            parts = line.split()
+            if len(parts) >= 2:
+                name = parts[0]
+                pid = parts[1]
+                print(f"-> {name} (PID: {pid})")
     except Exception as e:
-        print(f"⚠ Error al obtener procesos: {e}")
+        print(f"Error getting process list: {e}")
 
-def mostrar_procesos_linux():
+def show_unix_processes():
     try:
-        salida = subprocess.check_output("ps -eo pid,comm", shell=True).decode("utf-8", errors="ignore")
-        lineas = salida.strip().split('\n')
-        print("📋 Procesos en ejecución (Linux/macOS):\n")
-        for linea in lineas[1:]:
-            partes = linea.strip().split(None, 1)
-            if len(partes) == 2:
-                pid, nombre = partes
-                print(f"→ {nombre} (PID: {pid})")
+        output = subprocess.check_output("ps -eo pid,comm", shell=True).decode("utf-8", errors="ignore")
+        lines = output.strip().split('\n')
+        print("Running processes (Linux/macOS):\n")
+        for line in lines[1:]:
+            parts = line.strip().split(None, 1)
+            if len(parts) == 2:
+                pid, name = parts
+                print(f"-> {name} (PID: {pid})")
     except Exception as e:
-        print(f"⚠ Error al obtener procesos: {e}")
+        print(f"Error getting process list: {e}")
 
 def main():
-    so = platform.system().lower()
-    if "windows" in so:
-        mostrar_procesos_windows()
-    elif "linux" in so or "darwin" in so:
-        mostrar_procesos_linux()
+    os_name = platform.system().lower()
+    if "windows" in os_name:
+        show_windows_processes()
+    elif "linux" in os_name or "darwin" in os_name:
+        show_unix_processes()
     else:
-        print("❌ Sistema operativo no soportado.")
+        print("Unsupported operating system.")
 
 if __name__== "__main__":
     main()

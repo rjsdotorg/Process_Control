@@ -1,93 +1,93 @@
-# 2025_Operating_Systems_Process_Control
-This project is focused on the development of a process monitoring system designed to ensure exam integrity by controlling the execution of system processes during an exam session. The application allows instructors to define a whitelist of authorized processes, while automatically detecting, blocking, and terminating any non-authorized applications that might indicate academic dishonesty.
+# Process_Control
 
-Built using Python, the system includes a lightweight graphical interface and leverages real-time process tracking to monitor student activity. The instructor can remotely initiate and terminate monitoring sessions, log user identity for traceability, and receive alerts about violations. The goal is to offer a portable, easy-to-use solution that works across different machines, without requiring deep technical knowledge from users.
+Cross-platform process monitoring for exam-control scenarios.
 
-This project integrates system-level control, user authentication, and GUI/API design, offering a practical tool for maintaining a secure digital exam environment.
+The project includes:
+- OS-specific whitelist logic for Windows, Linux, and macOS.
+- A CLI monitor mode that checks running processes every second and prints blocked-process alerts.
+- A timed control mode that can enforce blocking/termination using the existing OS modules.
 
-# 🖥️ Process Monitoring System – Anti-Cheat Tool for Exams
+## Features
 
-This project implements a system to **monitor and block unauthorized processes** during digital exams using Python, `psutil`, `Tkinter`, and a configurable OS-specific whitelist.
+- Cross-platform support: Windows, Linux, macOS
+- Whitelist-based process validation
+- Real-time CLI alerts
+- Modular OS logic in `Process_OS/`
 
-## 🚀 Features
+## Project Structure
 
-- ✅ **Cross-platform:** Compatible with Windows, Linux, and macOS.
-- 🔐 **Educational focus:** Ideal for preventing cheating during supervised assessments.
-- 🧠 **Graphical Interface (Tkinter):** Easy-to-use UI for instructors or supervisors.
-- 📋 **JSON and LOG reports:** Detailed evidence of any unauthorized activity.
-- ⚙️ **Modular & Extensible:** Clean architecture with OS-separated logic (`Process_OS/`).
-
----
-
-## 🗂️ Project Structure
-
+```text
 project-root/
+├── main.py                    # Timed monitoring runner (uses OS modules)
+├── monitor.py                 # Alert-only CLI monitor (no terminate)
+├── process_detect.py          # Simple process list utility by OS
+├── Process_OS/
+│   ├── windows_process.py     # Windows whitelist + process handling
+│   ├── linux_process.py       # Linux whitelist + process handling
+│   └── unix_process.py        # macOS whitelist + process handling
+├── LICENSE
+└── README.md
+```
 
-            │
-            ├── gui.py # Graphical interface (Tkinter)
-            ├── main.py # Main logic triggered by GUI
-            │
-            ├── Process_OS/
-            │ ├── windows_process.py # Windows-specific logic
-            │ ├── linux_process.py # Linux-specific logic
-            │ └── unix_process.py # macOS-specific logic
-            │
-            ├── reporte.log # Plain text log (auditing)
-            ├── reporte.json # Structured report with student info
-            └── README.md # (This file)
+## Requirements
 
+- Python 3.9+
+- `psutil`
 
-## 🧰 Requirements
+Install dependency:
 
-psutil
+```bash
+pip install psutil
+```
 
-datetime
+## Usage
 
-os
+### 1) Alert-only monitor (recommended)
 
-logging
+Runs continuously, checks once per second, and prints blocked processes to STDOUT.
+No process is terminated in this mode.
 
+```bash
+python monitor.py
+```
 
-## ▶️ How to Use
-Run the graphical interface:
-python gui.py
-Enter student details: name, ID, and email.
+Options:
 
-Click "Start Monitoring" to begin the exam monitoring session.
+```bash
+python monitor.py --interval 1.0   # custom scan interval (seconds)
+python monitor.py --once            # single scan and exit
+```
 
-The system will:
+### 2) Timed monitor (`main.py`)
 
--Automatically detect the host OS.
+Prompts for start/end times and runs the OS-specific workflow.
 
--Load the appropriate script from Process_OS/.
+```bash
+python main.py
+```
 
--Identify active processes.
+Note: OS modules in `Process_OS/` currently include termination logic for unauthorized processes when used through timed/enforcement paths.
 
--Compare against the whitelist.
+### 3) Process listing utility
 
--Block unapproved processes.
+```bash
+python process_detect.py
+```
 
--Log violations in reporte.log and reporte.json.
+## Whitelist Configuration
 
-When "Stop" is clicked, monitoring ends and reports are generated.
+Edit whitelist entries in:
+- `Process_OS/windows_process.py`
+- `Process_OS/linux_process.py`
+- `Process_OS/unix_process.py`
 
-## 🧾 Generated Reports
-reporte.log: Plain text log with timestamp, process name, PID, and termination reason.
+Be careful when changing whitelist values. Removing essential system processes can cause instability.
 
-reporte.json: Includes student information and a list of blocked processes in JSON format.
+## Limitations
 
-## 📌 Considerations
--⚠️ In case you want to increment the whitelist process, configure the whitelist properly to avoid terminating essential system processes.
+- Some system/orphaned processes may be inaccessible due to permissions.
+- Process names vary by OS version and vendor tools, so whitelist tuning may be required per machine.
 
--✅ You can edit the WHITELIST in each *_process.py file.
+## License
 
--💻 Ideal for university labs, supervised classrooms, or virtual assessments.
-
-
-## ❗ Limitations
-Some orphaned or unnamed processes might not be verifiable. The current whitelist is based on testing across 10 different laptops and OS configurations.
-Ensure that critical system processes are never terminated.
-
-
-📝 License
-This project is for educational use. You are free to modify and adapt it for academic purposes.
+This project is for educational use and can be adapted for academic purposes.
