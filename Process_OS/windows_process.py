@@ -35,7 +35,7 @@ WHITELIST = [
     # Update services, drivers, or control services
     "wuauclt.exe", "rundll32.exe", "audiodg.exe", "NisSrv.exe",
     "SecurityHealthService.exe", "SecurityHealthSystray.exe",
-    "WMIPrvSE.exe", "TrustedInstaller.exe",
+    "WMIPrvSE.exe", "TrustedInstaller.exe", "TiWorker.exe",
 
     # Graphics drivers (optional if using Intel/Nvidia)
     "igfxtray.exe", "IntelGraphicsCommandCenter.exe", "igfxCUIService.exe", "igfxEM.exe",
@@ -71,7 +71,6 @@ WHITELIST = [
     "SearchProtocolHost.exe", "dllhost.exe", "ApplicationFrameHost.exe", "audiodg.exe", "WindowsPackageManagerServ.exe", "VSSVC.exe",
     "SrTasks.exe", "msiexec.exe", "UserOOBEBroker.exe", "Code.exe", "pet.exe", "cmd.exe", "tasklist.exe", "AvastUI.exe",
 
-
     #Lenovo = Windows
     "ETDService.exe", "spoolsv.exe", "OfficeClickToRun.exe", "MpDefenderCoreService.exe", "MsMpEng.exe", "RtkAudUService64.exe", "DAX3API.exe", "FMService64.exe", "RtkBtManServ.exe",
     "dasHost.exe", "DAX3API.exe", "audiodg.exe",  "dllhost.exe", "ETDCtrlHelper.exe", "ETDCtrl.exe",  "sihost.exe", "taskhostw.exe", "explorer.exe",  "ETDTouch.exe",  "SearchIndexer.exe",
@@ -85,6 +84,7 @@ WHITELIST = [
     "SynTPLpr.exe", "Taskmgr.exe", "igfxHK.exe", "igfxTray.exe", "RAVCpl64.exe", "LSB.exe", "CCleaner_service.exe", "MoUsoCoreWorker.exe", "Eraser.exe", "Malwarebytes.exe",
     "notepad++.exe", "backgroundTaskHost.exe", "git.exe", "GitHubDesktop.exe",
     "git-remote-https.exe", "git-credential-desktop.exe", "git-credential-manager.exe", "sh.exe", "AppHostRegistrationVerifier.exe", "LSBUpdater.exe", "git-lfs.exe", "Update.exe",
+    "AgentRansack.exe", "Update.exe",
 ]
 
 
