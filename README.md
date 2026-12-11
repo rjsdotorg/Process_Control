@@ -1,6 +1,6 @@
 # Process_Control
 
-Cross-platform process monitoring for exam-control scenarios.
+Cross-platform process monitoring.
 
 The project includes:
 - OS-specific whitelist logic for Windows, Linux, and macOS.
